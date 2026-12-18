@@ -1,0 +1,39 @@
+# Configuração padrão do ClipForge AI (100% genérica — personalize para qualquer canal ou nicho)
+brand:
+  channel_name: "Meu Canal"
+  default_cta: "Acompanhe o canal para mais conteúdos completos."
+  default_hashtags:
+    - "#shorts"
+    - "#reels"
+    - "#cortes"
+
+ai:
+  primary_model: "gemini-4-hydrogen"
+  fallback_model: "gemini-3.5-flash-lite"
+  max_cuts_per_video: 5
+
+transcription:
+  provider: "auto" # auto | groq | gemini | local
+  groq_model: "whisper-large-v3-turbo"
+  gemini_transcribe_model: "gemini-transcribe-1"
+  local_whisper_model: "small"
+  language: "pt"
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  crop_mode: "smart_upper" # center | smart_upper | letterbox
+  min_duration_sec: 15
+  max_duration_sec: 60
+  max_overlap_ratio: 0.35
+  headline:
+    enabled: true
+    max_chars: 48
+    font_size: 54
+  subtitles:
+    enabled: true
+    font_name: "Arial"
+    font_size: 68
+    margin_v_px: 360
+    max_words_per_line: 3

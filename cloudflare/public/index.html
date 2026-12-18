@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClipForge AI — Validador de Cortes 9:16 e Storyboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="bay-header">
+      <div class="bay-header-inner">
+        <div class="bay-brand">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <strong>ClipForge AI</strong>
+          <span class="bay-sub">Pipeline geral de cortes verticais 9:16 (Gemini + Whisper + FFmpeg)</span>
+        </div>
+        <a class="gh-btn" href="https://github.com/MathiasBorges/clipforge-ai" target="_blank" rel="noopener noreferrer">
+          Ver código no GitHub
+        </a>
+      </div>
+    </header>
+
+    <main class="bay-grid">
+      <section class="panel editor-panel">
+        <h1>Simulador de Guardrails &amp; Plano de Cortes</h1>
+        <p class="lead">
+          Edite o plano JSON abaixo (ou carregue um cenário pronto — inclusive com timestamps inválidos/sobrepostos) para
+          testar ao vivo as travas determinísticas do ClipForge antes da renderização no FFmpeg.
+        </p>
+
+        <div class="preset-bar">
+          <button type="button" class="pill-btn" data-sample="podcast">Podcast Técnico (15m)</button>
+          <button type="button" class="pill-btn" data-sample="tutorial">Aula / Tutorial Python</button>
+          <button type="button" class="pill-btn" data-sample="broken">Teste de Guardrails (Erros)</button>
+        </div>
+
+        <div class="controls-row">
+          <label>
+            <span>Duração do vídeo (s)</span>
+            <input id="videoDuration" type="number" value="900" min="30" max="14400" />
+          </label>
+          <label>
+            <span>Enquadramento 9:16</span>
+            <select id="cropMode">
+              <option value="smart_upper" selected>smart_upper (foco rosto/topo)</option>
+              <option value="center">center (recorte central)</option>
+              <option value="letterbox">letterbox (sem cortar slides)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="json-label">
+          <span>Plano de Cortes (ClipPlan JSON)</span>
+          <textarea id="planInput" rows="15" spellcheck="false"></textarea>
+        </label>
+
+        <button id="validateBtn" type="button" class="run-btn">Validar plano e gerar comandos FFmpeg</button>
+        <div id="errBox" class="err-box hidden"></div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="preview-top">
+          <h2>Resultado da Auditoria</h2>
+          <div id="summaryCounts" class="counts"></div>
+        </div>
+
+        <div id="timelineWrap" class="timeline-wrap">
+          <div class="timeline-label">Linha do tempo do vídeo original</div>
+          <div id="timelineTrack" class="timeline-track"></div>
+        </div>
+
+        <div class="stage-split">
+          <div class="phone-frame" aria-label="Prévia de enquadramento 9:16">
+            <div class="phone-screen">
+              <div id="previewBadge" class="preview-cat">9:16 · 1080×1920</div>
+              <div id="previewHeadline" class="preview-headline">Selecione um corte aceito</div>
+              <div class="preview-sub">
+                <span class="sub-base">EXEMPLO</span>
+                <span class="sub-hi">KARAOKÊ</span>
+                <span class="sub-base">ASS</span>
+              </div>
+              <div id="previewTime" class="preview-time">00:00 → 00:00</div>
+            </div>
+          </div>
+
+          <div class="output-list" id="outputList"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
